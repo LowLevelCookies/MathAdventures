@@ -1,3 +1,4 @@
+# BETA
 import cmath
 # Quadratic Formula // ax**2 + bx + c = 0  -> x = (-b +- sqrt(b**2 - 4ac))/2a  
 # a b c -> (z1, z2)
