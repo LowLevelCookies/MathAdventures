@@ -16,3 +16,4 @@ canvas.create_line(widthWin/2, 0, widthWin/2, heightWin, fill="black", width=2)
 canvas.create_line(0, heightWin/2, widthWin, heightWin/2, fill="black", width=2)
 
 root.mainloop()
+##
