@@ -12,6 +12,6 @@ def quadraticRoot(a, b, c):
       print("Solution  with Imaginary Numbers")
     z1 = ((b + cmath.sqrt(D))/2*a)
     z2 = ((-b + cmath.sqrt(D))/2*a)
-    return (z2, z1)
+    return z2, z1
 
 print(quadraticRoot(1, -1, 2))
