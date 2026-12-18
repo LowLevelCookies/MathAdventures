@@ -1,5 +1,4 @@
 import tkinter as tk
-from tkinter import Canvas
 
 # 1. Create the main application window
 widthWin = 1200
