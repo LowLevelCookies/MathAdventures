@@ -2,7 +2,6 @@ import tkinter as tk
 from tkinter import Canvas
 
 # 1. Create the main application window
-import tkinter as tk
 widthWin = 1200
 heightWin = 900
 root = tk.Tk()
