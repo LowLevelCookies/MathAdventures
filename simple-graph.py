@@ -1,5 +1,5 @@
 import tkinter as tk
-class Point():
+class Point:
   def __init__(self, canvas, x, y):
     self.canvas = canvas
     self.x = x
@@ -11,28 +11,39 @@ class Point():
     textBox.pack(padx=0, pady=0)
     textBox.place(x=self.x, y=self.y)
     textBox.insert(tk.END, f"x = {xcoor}, y = {ycoor}")
-class Grid():
-  def __init__(self, canvas, x1, y1, x2, y2):
+class Grid:
+  def __init__(self, canvas, x1, y1, x2, y2, widthWin, heightWin):
     self.canvas = canvas
     self.x1 = x1
     self.y1 = y1
     self.x2 = x2
     self.y2 = y2
+    self.widthWin = widthWin
+    self.heightWin = heightWin
     canvas.create_line(self.x1, self.y1, self.x2, self.y2, fill="black", width=2)
 
+  def gridLines(self):
+    scale = 100
+    lineLength = 10
+    if self.y1 == 0:
+      for i in range(int(self.widthWin / scale)): #vertical line
+        self.canvas.create_line(scale * i,self.heightWin / 2 + lineLength,scale * i,self.heightWin / 2 - lineLength)
+    elif self.x1 == 0:
+      for i in range(int(self.heightWin / scale)):
+        self.canvas.create_line(self.widthWin / 2 - lineLength,scale * i,self.widthWin / 2 + lineLength,scale * i)
 def main():
   # 1. Create the main application window
   widthWin = 1200
-  heightWin = 900
+  heightWin = 800
   root = tk.Tk()
   root.title("Simple Grapher")
   canvas = tk.Canvas(root, width=widthWin, height=heightWin, bg="white")
   canvas.pack()
+  # 2. Draw a line: create_line(x1, y1, x2, y2, options...)
+  Grid(canvas, widthWin/2, 0, widthWin/2, heightWin, widthWin, heightWin).gridLines()
+  Grid(canvas, 0, heightWin / 2, widthWin, heightWin / 2, widthWin, heightWin).gridLines()
   xcoor = -500
   ycoor = -300
-  # 2. Draw a line: create_line(x1, y1, x2, y2, options...)
-  xAxis = Grid(canvas, widthWin/2, 0, widthWin/2, heightWin)
-  yAxis = Grid(canvas, 0, heightWin / 2, widthWin, heightWin / 2)
 
   xtransform = xcoor + widthWin/2
   ytransform = -ycoor + heightWin/2
