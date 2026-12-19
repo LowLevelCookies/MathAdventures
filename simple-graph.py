@@ -31,6 +31,10 @@ class Grid:
     elif self.x1 == 0:
       for i in range(int(self.heightWin / scale)):
         self.canvas.create_line(self.widthWin / 2 - lineLength,scale * i,self.widthWin / 2 + lineLength,scale * i)
+def transformCoors(x,y):
+  widthWin = 1200
+  heightWin = 800
+  return (x + widthWin/2, -y + heightWin/2)
 def main():
   # 1. Create the main application window
   widthWin = 1200
@@ -42,12 +46,11 @@ def main():
   # 2. Draw a line: create_line(x1, y1, x2, y2, options...)
   Grid(canvas, widthWin/2, 0, widthWin/2, heightWin, widthWin, heightWin).gridLines()
   Grid(canvas, 0, heightWin / 2, widthWin, heightWin / 2, widthWin, heightWin).gridLines()
-  xcoor = -500
-  ycoor = -300
 
-  xtransform = xcoor + widthWin/2
-  ytransform = -ycoor + heightWin/2
-  p1 = Point(canvas, xtransform, ytransform)
+  Point(canvas, transformCoors(-500,-300)[0], transformCoors(-500,-300)[1])
+  Point(canvas, transformCoors(-400,-200)[0], transformCoors(-400,-200)[1])
+  Point(canvas, transformCoors(-300, -100)[0], transformCoors(-300, -100)[1])
+
 
   root.mainloop()
 if __name__ == '__main__':
