@@ -51,7 +51,6 @@ def main():
   Point(canvas, transformCoors(-400,-200)[0], transformCoors(-400,-200)[1])
   Point(canvas, transformCoors(-300, -100)[0], transformCoors(-300, -100)[1])
 
-
   root.mainloop()
 if __name__ == '__main__':
     main()
